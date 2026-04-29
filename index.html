@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pacientes</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Sistema de Pacientes</h1>
+
+        <input type="hidden" id="indice">
+
+        <input type="text" id="nome" placeholder="Nome">
+        <input type="number" id="idade" placeholder="Idade">
+        <input type="text" id="sintoma" placeholder="Sintoma">
+
+        <select id="gravidade">
+            <option value="">Selecione a gravidade</option>
+            <option value="verde">Baixa</option>
+            <option value="amarelo">Média</option>
+            <option value="vermelho">Alta</option>
+        </select>
+
+        <button onclick="salvarPaciente()">Salvar</button>
+
+        <hr>
+
+        <button onclick="chamarPaciente()">Chamar paciente</button>
+        <button onclick="limparFila()">Limpar fila</button>
+
+        <hr>
+
+        <div id="listarPacientes"></div>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
