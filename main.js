@@ -10,7 +10,6 @@ function salvarNoLocalStorage(pacientes) {
     localStorage.setItem("pacientes", JSON.stringify(pacientes))
 }
 
-
 function salvarPaciente() {
     let nome = document.getElementById("nome").value
     let idade = document.getElementById("idade").value
@@ -26,16 +25,18 @@ function salvarPaciente() {
     let pacientes = pegarPacientes()
 
     let paciente = {
+        id: Date.now(), 
         nome,
         idade,
         sintoma,
         gravidade,
-        dataHora: new Date().toLocaleString('pt-BR')
+        dataHora: new Date().toLocaleString('pt-BR') 
     }
 
     if (indice === "") {
         pacientes.push(paciente)
     } else {
+        paciente.id = pacientes[indice].id 
         pacientes[indice] = paciente
         document.getElementById("indice").value = ""
     }
@@ -44,7 +45,6 @@ function salvarPaciente() {
     limparCampos()
     mostrarPacientes()
 }
-
 
 function ordenarPacientes() {
     let pacientes = pegarPacientes()
@@ -61,7 +61,6 @@ function ordenarPacientes() {
         return new Date(a.dataHora) - new Date(b.dataHora)
     })
 }
-
 
 function mostrarPacientes() {
     let pacientes = ordenarPacientes()
@@ -82,30 +81,31 @@ function mostrarPacientes() {
             <p><strong>Sintoma:</strong> ${pacientes[i].sintoma}</p>
             <p><strong>Data:</strong> ${pacientes[i].dataHora}</p>
 
-            <button onclick="editarPaciente(${i})">Editar</button>
-            <button onclick="removerPaciente(${i})">Remover</button>
+            <button onclick="editarPaciente('${pacientes[i].id}')">Editar</button>
+            <button onclick="removerPaciente('${pacientes[i].id}')">Remover</button>
         </div>
         `
     }
 }
 
-
-function editarPaciente(posicao) {
+function editarPaciente(id) {
     let pacientes = pegarPacientes()
 
-    document.getElementById("nome").value = pacientes[posicao].nome
-    document.getElementById("idade").value = pacientes[posicao].idade
-    document.getElementById("sintoma").value = pacientes[posicao].sintoma
-    document.getElementById("gravidade").value = pacientes[posicao].gravidade
-    document.getElementById("indice").value = posicao
+    let paciente = pacientes.find(p => p.id == id)
+    let indice = pacientes.findIndex(p => p.id == id)
+
+    document.getElementById("nome").value = paciente.nome
+    document.getElementById("idade").value = paciente.idade
+    document.getElementById("sintoma").value = paciente.sintoma
+    document.getElementById("gravidade").value = paciente.gravidade
+    document.getElementById("indice").value = indice
 }
 
-
-function removerPaciente(posicao) {
+function removerPaciente(id) {
     let pacientes = pegarPacientes()
 
     if (confirm("Deseja remover este paciente?")) {
-        pacientes.splice(posicao, 1)
+        pacientes = pacientes.filter(p => p.id != id)
         salvarNoLocalStorage(pacientes)
         mostrarPacientes()
     }
@@ -126,7 +126,6 @@ function chamarPaciente() {
     salvarNoLocalStorage(pacientes)
     mostrarPacientes()
 }
-
 
 function limparFila() {
     if (confirm("Deseja limpar toda a fila?")) {
